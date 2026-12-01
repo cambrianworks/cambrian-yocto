@@ -6,6 +6,8 @@ The format is based on [Keep a changelog](https://keepachangelog.com/en/1.0.0/).
 
 ## [Unreleased]
 
+## 2026.12.01 2.2.2
+
 ### Added
 
 - **[tcpdump]** - Added to image for network debugging.
@@ -15,6 +17,10 @@ The format is based on [Keep a changelog](https://keepachangelog.com/en/1.0.0/).
 ### Changed
 
 - **[linux-noble-nvidia-tegra]** - Include loadable modules for traffic control (queue disciplines, traffic policing etc).
+
+### Fixed
+
+- **[nvidia-kernel-oot]** - Remove GPIO H.4 association from device tree so that pin can be used as UART4 RX.
 
 ## 2026.11.23 2.2.1
 
