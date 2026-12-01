@@ -6,6 +6,16 @@ The format is based on [Keep a changelog](https://keepachangelog.com/en/1.0.0/).
 
 ## [Unreleased]
 
+### Added
+
+- **[tcpdump]** - Added to image for network debugging.
+- **[iproute2-tc]** - Added to allow for traffic control.
+- **[run_build_shell]** - Script to drop into build container bitbake environment.
+
+### Changed
+
+- **[linux-noble-nvidia-tegra]** - Include loadable modules for traffic control (queue disciplines, traffic policing etc).
+
 ## 2026.11.23 2.2.1
 
 ### Changed

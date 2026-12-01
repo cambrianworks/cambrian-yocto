@@ -3,7 +3,7 @@
 ###############################################################################
 #
 # Usage:
-# ./build.sh <target>
+# ./build.sh -t <target>
 #
 # Initiates a build of the Cambrian Works image for the specified target.
 #
