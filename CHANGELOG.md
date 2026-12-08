@@ -6,6 +6,10 @@ The format is based on [Keep a changelog](https://keepachangelog.com/en/1.0.0/).
 
 ## [Unreleased]
 
+### Added
+
+- **[linux-noble-nvidia-tegra]** - Probe drive synchronously so drives enumerate in a predictable order.
+
 ## 2026.12.01 2.2.2
 
 ### Added
@@ -38,7 +42,7 @@ The format is based on [Keep a changelog](https://keepachangelog.com/en/1.0.0/).
 
 ### Removed
 
-- **[cuda-nvvm]** - intermediate representation compiler tool. Functionality moved into cuda-toolkit and libnvvm.
+- **[cuda-nvvm]** - Intermediate representation compiler tool. Functionality moved into cuda-toolkit and libnvvm.
 - **[libcudla]** - Deep Learning Accelerator library. Functionality moved into cuda-toolkit or cuda-libraries.
 - **[libnvvpi3]** - Vision Programming Interface. Bumped to libnvvpi4.
 - **[nvidia-docker]**- Deprecated in favour of standard docker packages.

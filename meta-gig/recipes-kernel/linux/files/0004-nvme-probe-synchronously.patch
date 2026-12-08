@@ -1,0 +1,14 @@
+Upstream-Status: Inappropriate [Platform specialisation, probe NVMe
+drives synchronously so they enumerate predictably]
+
+--- a/drivers/nvme/host/pci.c
++++ b/drivers/nvme/host/pci.c
+@@ -3682,7 +3682,7 @@
+ 	.remove		= nvme_remove,
+ 	.shutdown	= nvme_shutdown,
+ 	.driver		= {
+-		.probe_type	= PROBE_PREFER_ASYNCHRONOUS,
++		.probe_type	= PROBE_FORCE_SYNCHRONOUS,
+ #ifdef CONFIG_PM_SLEEP
+ 		.pm		= &nvme_dev_pm_ops,
+ #endif
