@@ -8,7 +8,9 @@ DISTRO_FEATURES:append = " virtualization"
 
 # Cambrian Works packages
 IMAGE_INSTALL:append = " cw-drive-setup"
+IMAGE_INSTALL:append = " cw-gpio-permissions"
 IMAGE_INSTALL:append = " cw-interactive-serial"
+IMAGE_INSTALL:append = " cw-self-test"
 do_image_tegraflash_tar[depends] += "cw-flash-emmc-native:do_populate_sysroot"
 
 # Base image appends
