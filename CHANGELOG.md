@@ -8,6 +8,7 @@ The format is based on [Keep a changelog](https://keepachangelog.com/en/1.0.0/).
 
 ### Added
 
+- **[clang]** - Alternative compiler option for C/C++.
 - **[cw-self-test]** - Scripts for testing system and device tree configurations to help spot regressions.
 - **[DevKit machine conf]** - For builds which target the AGX DevKit direct initrd-flash to write to 
 NVMe, rather than eMMC, and only provide one rootfs which is allowed to subsume available space.
