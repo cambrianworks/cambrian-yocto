@@ -14,7 +14,7 @@ TOOLCHAIN_TARGET_TASK:remove = " target-sdk-provides-dummy"
 # Ensure development packages are present in the SDK
 # to allow cross-compiled linkage and on target for
 # building locally.
-SDKIMAGE_FEATURES:append = " dev-pkgs"
+SDKIMAGE_FEATURES = " dev-pkgs"
 IMAGE_FEATURES:append = " dev-pkgs"
 
 # Include clang tooling in the SDK alongside GNU tools
