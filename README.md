@@ -122,6 +122,12 @@ On systems with additional storage devices, such as NVMe SSD, the cambrian-yocto
 
 ---
 
+## Application development
+
+cambrian-yocto provides an SDK for building applications and runtime debugging tools are included in the target build. See [DEVELOPMENT.md](./DEVELOPMENT.md) for more information.
+
+---
+
 ## Contributing
 
 Please see [CONTRIBUTING.md](./CONTRIBUTING.md) document.

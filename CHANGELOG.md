@@ -8,6 +8,12 @@ The format is based on [Keep a changelog](https://keepachangelog.com/en/1.0.0/).
 
 ### Added
 
+- **[build_sdk.sh]** - Script for generating a native SDK catered to the current build output.
+- **[tools-debug]** - Runtime debugging tools such as gdb and gdbserve.
+- **[cmake]** - C/C++ build tool.
+- **[meson]** - Build automation tool.
+- **[ninja]** - Build automation tool.
+- **[valgrind]** - Runtime tool for analysing memory usage and safety.
 - **[clang]** - Alternative compiler option for C/C++.
 - **[cw-self-test]** - Scripts for testing system and device tree configurations to help spot regressions.
 - **[DevKit machine conf]** - For builds which target the AGX DevKit direct initrd-flash to write to 

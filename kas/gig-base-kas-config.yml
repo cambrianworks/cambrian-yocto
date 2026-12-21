@@ -95,6 +95,6 @@ local_conf_header:
     IMAGE_BUILDINFO_VARS:append = "MACHINE_FEATURES DISTRO_FEATURES COMMON_FEATURES IMAGE_FEATURES"
     IMAGE_BUILDINFO_VARS:append = "TUNE_FEATURES TARGET_FPU"
     PACKAGE_CLASSES += "package_deb"
-    EXTRA_IMAGE_FEATURES ?= "allow-empty-password empty-root-password allow-root-login package-management"
+    EXTRA_IMAGE_FEATURES ?= "allow-empty-password empty-root-password allow-root-login package-management tools-debug"
     DOCKER_OCI_RUNTIMES = '{"nvidia":{"args":[],"path":"nvidia-container-runtime"}}'
     DOCKER_DEFAULT_RUNTIME = "nvidia"

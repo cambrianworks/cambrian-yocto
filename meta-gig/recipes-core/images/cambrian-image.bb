@@ -6,6 +6,21 @@ DESCRIPTION = "${SUMMARY}"
 DISTRO = "cambrian-distro"
 DISTRO_FEATURES:append = " virtualization"
 
+# target-sdk-provides-dummy conflicts with coreutils and
+# bash which are explicitly included. Remove it to allow
+# the SDK to be constructed.
+TOOLCHAIN_TARGET_TASK:remove = " target-sdk-provides-dummy"
+
+# Ensure development packages are present in the SDK
+# to allow cross-compiled linkage and on target for
+# building locally.
+SDKIMAGE_FEATURES = " dev-pkgs"
+IMAGE_FEATURES:append = " dev-pkgs"
+
+# Include clang tooling in the SDK alongside GNU tools
+TOOLCHAIN_HOST_TASK:append = " nativesdk-clang clang-cross-canadian-${TRANSLATED_TARGET_ARCH}"
+TOOLCHAIN_HOST_TASK:append = " nativesdk-clang-format nativesdk-clang-tidy"
+
 # Cambrian Works packages
 IMAGE_INSTALL:append = " cw-drive-setup"
 IMAGE_INSTALL:append = " cw-gpio-permissions"
@@ -29,6 +44,7 @@ IMAGE_INSTALL:append = " clang"
 IMAGE_INSTALL:append = " clang-format"
 IMAGE_INSTALL:append = " clang-tidy"
 IMAGE_INSTALL:append = " clang-tools"
+IMAGE_INSTALL:append = " cmake"
 IMAGE_INSTALL:append = " curl"
 IMAGE_INSTALL:append = " coreutils"
 IMAGE_INSTALL:append = " devmem2"
@@ -70,6 +86,7 @@ IMAGE_INSTALL:append = " libxml2"
 IMAGE_INSTALL:append = " lsof"
 IMAGE_INSTALL:append = " logrotate"
 IMAGE_INSTALL:append = " mdio-tools"
+IMAGE_INSTALL:append = " meson"
 IMAGE_INSTALL:append = " microcom"
 IMAGE_INSTALL:append = " nano"
 IMAGE_INSTALL:append = " ncurses-dev"
@@ -78,6 +95,7 @@ IMAGE_INSTALL:append = " nfs-utils"
 IMAGE_INSTALL:append = " net-tools"
 IMAGE_INSTALL:append = " networkmanager"
 IMAGE_INSTALL:append = " networkmanager-nmcli"
+IMAGE_INSTALL:append = " ninja"
 IMAGE_INSTALL:append = " openmp"
 IMAGE_INSTALL:append = " openmp-dev"
 IMAGE_INSTALL:append = " openssl-dev"
@@ -101,6 +119,7 @@ IMAGE_INSTALL:append = " tcpdump"
 IMAGE_INSTALL:append = " tree"
 IMAGE_INSTALL:append = " util-linux"
 IMAGE_INSTALL:append = " util-linux-bash-completion"
+IMAGE_INSTALL:append = " valgrind"
 IMAGE_INSTALL:append = " vim"
 IMAGE_INSTALL:append = " which"
 IMAGE_INSTALL:append = " wireguard-tools"
