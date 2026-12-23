@@ -11,7 +11,7 @@ set -euo pipefail
 # Provisions a secondary NVMe drive as a bootable drive.
 #
 # Usage:
-#    ./cw-drive-setup.sh -d|--drive <drive|auto> -i|--image <image>
+#    ./cw-drive-setup.sh -d|--drive <drive|auto> -i|--image <image> [-y|--yes]
 #
 #        -d|--drive      Target drive to reformat and write, e.g. nvme0n1 or
 #                        nvme1n1. "auto" selects the drive by its PCIe
@@ -20,6 +20,8 @@ set -euo pipefail
 #                        drive (GigCompute). Defaults to nvme0n1.
 #        -h|--help       Display this usage.
 #        -i|--image      Image to write to rootfs partition. Defaults to system.img.
+#        -y|--yes        Run unattended: don't ask for confirmation and let
+#                        the filesystem check repair without asking.
 #
 ###############################################################################
 
@@ -206,7 +208,7 @@ substitute_extlinux_conf() {
 
 usage() {
     msg "Usage:
-    ./cw-drive-setup.sh -d|--drive <drive|auto> -i|--image <image>
+    ./cw-drive-setup.sh -d|--drive <drive|auto> -i|--image <image> [-y|--yes]
 
         -d|--drive      Target drive to reformat and write, e.g. nvme0n1 or
                         nvme1n1. \"auto\" selects the drive by its PCIe
@@ -214,7 +216,9 @@ usage() {
                         there is one (GigRouter), otherwise the only NVMe
                         drive (GigCompute). Defaults to nvme0n1.
         -h|--help       Display this usage.
-        -i|--image      Image to write to rootfs partition. Defaults to system.img."
+        -i|--image      Image to write to rootfs partition. Defaults to system.img.
+        -y|--yes        Run unattended: don't ask for confirmation and let
+                        the filesystem check repair without asking."
 }
 
 ###############################################################################
@@ -295,9 +299,14 @@ stop_k3s() {
 }
 
 unmount_drive() {
-    if findmnt --source /dev/$1 >/dev/null; then
-        umount -lf /dev/${1}p*
-    fi
+    # Mounts are of the drive's partitions, never of the drive itself, so
+    # list them per partition. One left mounted keeps the kernel from
+    # re-reading the partition table after the wipe.
+    local part
+    while read -r part; do
+        msg "Unmounting: $part"
+        umount -lf "$part"
+    done < <(lsblk -lnpo NAME,MOUNTPOINT /dev/$1 | awk '$2 ~ /^\// { print $1 }')
 }
 
 update_extlinux_conf() {
@@ -323,7 +332,11 @@ wipe_drive() {
 write_image() {
     msg "Writing $2 to partition /dev/$1p$3"
     simg2img $2 /dev/$1p$3
-    e2fsck -f /dev/$1p$3
+    if [[ $assume_yes == "y" ]]; then
+        e2fsck -fy /dev/$1p$3
+    else
+        e2fsck -f /dev/$1p$3
+    fi
     resize2fs /dev/$1p$3
 }
 
@@ -333,6 +346,7 @@ write_image() {
 
 drive=nvme0n1
 image=system.img
+assume_yes=n
 
 while [[ $# -gt 0 ]]; do
     case $1 in
@@ -347,6 +361,10 @@ while [[ $# -gt 0 ]]; do
     -i | --image)
         image="${2:-}"
         shift $(($# > 1 ? 2 : 1))
+        ;;
+    -y | --yes)
+        assume_yes=y
+        shift 1
         ;;
     *)
         shift 1
@@ -367,11 +385,16 @@ if [[ "$root_device" == *"$drive"* ]]; then
 fi
 
 msg "Setting up drive: $drive ($(describe_drive "$drive")), using image: $image"
-read -p "Press ENTER to continue (c to cancel) ... " entry
-if [ ! -z $entry ]; then
-    if [ $entry = "c" ]; then
-        msg "Setup cancelled"
-        exit 0
+if [[ $assume_yes != "y" ]]; then
+    if ! read -p "Press ENTER to continue (c to cancel) ... " entry; then
+        msg "Error: no input to confirm with. Use -y to run unattended"
+        exit 1
+    fi
+    if [ ! -z $entry ]; then
+        if [ $entry = "c" ]; then
+            msg "Setup cancelled"
+            exit 0
+        fi
     fi
 fi
 
