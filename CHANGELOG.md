@@ -20,6 +20,10 @@ The format is based on [Keep a changelog](https://keepachangelog.com/en/1.0.0/).
 NVMe, rather than eMMC, and only provide one rootfs which is allowed to subsume available space.
 - **[linux-noble-nvidia-tegra]** - Probe drive synchronously so drives enumerate in a predictable order.
 
+### Changed
+
+- **[cw-drive-setup]** - `-y|--yes` runs the script unattended; mounted partitions of the target drive are unmounted before it is wiped.
+
 ## 2026.12.01 2.2.2
 
 ### Added
