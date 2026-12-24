@@ -8,6 +8,7 @@ The format is based on [Keep a changelog](https://keepachangelog.com/en/1.0.0/).
 
 ### Added
 
+- **[tzdata-core]** - Include for timezone offset files.
 - **[build_sdk.sh]** - Script for generating a native SDK catered to the current build output.
 - **[tools-debug]** - Runtime debugging tools such as gdb and gdbserve.
 - **[cmake]** - C/C++ build tool.
@@ -22,6 +23,7 @@ NVMe, rather than eMMC, and only provide one rootfs which is allowed to subsume 
 
 ### Changed
 
+- **[chrony]** - Append installation with step creating configuration directories.
 - **[cw-drive-setup]** - `-y|--yes` runs the script unattended; mounted partitions of the target drive are unmounted before it is wiped.
 
 ## 2026.12.01 2.2.2
