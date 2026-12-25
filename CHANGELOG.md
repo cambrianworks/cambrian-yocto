@@ -8,6 +8,8 @@ The format is based on [Keep a changelog](https://keepachangelog.com/en/1.0.0/).
 
 ### Added
 
+- **[linuxptp]** - Userland utilities for PTP (e.g., ptp4l, phc2sys, etc).
+- **[linuxptp-configs]** - Example configurations for PTP roles.
 - **[tzdata-core]** - Include for timezone offset files.
 - **[build_sdk.sh]** - Script for generating a native SDK catered to the current build output.
 - **[tools-debug]** - Runtime debugging tools such as gdb and gdbserve.
