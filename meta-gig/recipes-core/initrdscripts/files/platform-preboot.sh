@@ -11,6 +11,16 @@
 #
 # If any step fails, rootdev stays empty and meta-tegra's logic below applies unchanged:
 # the same slot rule, on the drive fixed at build time.
+#
+# What differs from meta-tegra's platform-preboot.sh
+# (recipes-core/initrdscripts/tegra-minimal-init, 58 lines; compared at wrynose feab7664):
+#   1. Added: everything from here down to the line "if [ -z "$rootdev" ]; then".
+#   2. The stock script follows, complete and in its original order, inside that "if",
+#      so it runs only when the part above found no root. Its lines are indented four
+#      spaces and are otherwise unchanged.
+#   3. Nothing of the stock script was removed.
+# To check: take the lines between that "if" and its closing "fi", remove four leading
+# spaces, and diff against meta-tegra's file; there is no difference.
 cw_vars=/sys/firmware/efi/efivars
 cw_global=8be4df61-93ca-11d2-aa0d-00e098032b8c
 

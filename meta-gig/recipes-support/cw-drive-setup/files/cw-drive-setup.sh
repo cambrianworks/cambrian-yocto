@@ -31,6 +31,12 @@ readonly do_unmount_drive=y
 readonly do_wipe_drive=y
 readonly do_partition_drive=y
 readonly do_write_image=y
+# Not needed with the initramfs's platform-preboot.sh, which mounts the APP or
+# APP_b partition of the drive that was booted: extlinux.conf then names no
+# root. Leaving the file untouched is also what lets one image be used on any
+# drive and slot without changes, and keeps a signed extlinux.conf valid.
+# Set to "y" only for an image whose extlinux.conf still carries root=.
+readonly do_update_extlinux_conf=n
 
 ###############################################################################
 # Data
@@ -177,6 +183,34 @@ nvme_pci_function() {
     readlink -f "/sys/block/$1/device/device" 2>/dev/null || true
 }
 
+substitute_extlinux_conf() {
+    app_partition=$(parted -m /dev/$1 -m print | grep ":$2:" | cut -d: -f1)
+    app_device=/dev/$1p$app_partition
+
+    # NVMe names (nvme0n1, nvme1n1, ...) follow driver probe order, which is
+    # may not be  stable across boots when more than one NVMe drive is present
+    # so refer to the rootfs by its GPT partition UUID instead
+    if [[ "$1" == mmcblk* ]]; then
+        root_spec=$app_device
+    else
+        part_uuid=$(lsblk -dno PARTUUID "$app_device")
+        if [[ -z "$part_uuid" ]]; then
+            msg "Error: unable to read PARTUUID of $app_device"
+            exit 1
+        fi
+        root_spec="PARTUUID=$part_uuid"
+    fi
+
+    msg "Updating extlinux.conf on partition $2 of $1: root=$root_spec"
+    if [[ ! -d /tmp/app ]]; then
+        mkdir /tmp/app
+    fi
+    mount $app_device /tmp/app
+    sed -i "s#\([[:space:]]\)root=[^[:space:]]*#\1root=$root_spec#g" /tmp/app/boot/extlinux/extlinux.conf
+    umount /tmp/app
+    rm -r /tmp/app
+}
+
 usage() {
     msg "Usage:
     ./cw-drive-setup.sh -d|--drive <drive|auto> -i|--image <image> [-y|--yes]
@@ -278,6 +312,11 @@ unmount_drive() {
         msg "Unmounting: $part"
         umount -lf "$part"
     done < <(lsblk -lnpo NAME,MOUNTPOINT /dev/$1 | awk '$2 ~ /^\// { print $1 }')
+}
+
+update_extlinux_conf() {
+    substitute_extlinux_conf $1 "APP"
+    substitute_extlinux_conf $1 "APP_b"
 }
 
 validate_drive() {
@@ -399,9 +438,13 @@ if [ $do_write_image = "y" ]; then
     write_image $drive $image "2"
 fi
 
-# extlinux.conf is left as built: it names no root. The initramfs mounts the
-# APP or APP_b partition of the drive that was booted, so the copies written
-# above need no per-drive edit (and a signed extlinux.conf stays valid).
+if [ $do_update_extlinux_conf = "y" ]; then
+    # Ensure that the B partition of the eMMC drive, which
+    # was booted to run this script, isn't overlooked and
+    # is also bootable.
+    update_extlinux_conf "mmcblk0"
+    update_extlinux_conf $drive
+fi
 
 msg "Setup completed"
 exit 0

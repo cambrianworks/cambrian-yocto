@@ -29,7 +29,7 @@ NVMe, rather than eMMC, and only provide one rootfs which is allowed to subsume 
 - **[cw-drive-setup]** - `-y|--yes` runs the script unattended; mounted partitions of the target drive are unmounted before it is wiped.
 - **[tegra-minimal-init]** - The initramfs finds the root file system on the drive UEFI booted from (partition `APP` or `APP_b` by boot slot). A `root=` on the kernel command line is still used first when present.
 - **[extlinux.conf]** - No longer carries `root=/dev/mmcblk0p1`, so one image fits the eMMC and the SSD, slot A and slot B.
-- **[cw-drive-setup]** - No longer rewrites `root=` in each root's `extlinux.conf`.
+- **[cw-drive-setup]** - The step that rewrites `root=` in each root's `extlinux.conf` is switched off (`do_update_extlinux_conf=n`); the code is kept.
 
 ## 2026.12.01 2.2.2
 
