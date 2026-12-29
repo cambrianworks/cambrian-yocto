@@ -1,0 +1,38 @@
+#!/bin/sh
+# systemd generator: mount the EFI partition of the drive the system booted from.
+#
+# Every OS drive has a partition labeled "esp". The BSP's boot-efi.mount asks for "the
+# partition labeled esp", which is whichever drive the system saw last: the eMMC's system
+# was seen running with the SSD's EFI partition mounted, and the other way round. Tools
+# that write there (slot status, firmware updates) then change the wrong drive.
+#
+# This writes a boot-efi.mount that names the partition on the same drive as the root, and
+# takes precedence over the BSP's. If it cannot work that out it writes nothing and the
+# BSP's unit applies as before.
+early="${2:-}"
+[ -n "$early" ] || exit 0
+
+src=$(awk '$5 == "/" { for (i = 7; i <= NF; i++) if ($i == "-") { print $(i + 2); exit } }' /proc/self/mountinfo)
+part=${src#/dev/}
+[ -e "/sys/class/block/$part/partition" ] || exit 0
+disk=$(basename "$(readlink -f "/sys/class/block/$part/..")")
+esp=
+for u in /sys/class/block/"$disk"/*/uevent; do
+    [ -r "$u" ] || continue
+    if grep -qx 'PARTNAME=esp' "$u"; then esp=$(sed -n 's/^DEVNAME=//p' "$u"); break; fi
+done
+[ -n "$esp" ] || exit 0
+
+cat > "$early/boot-efi.mount" <<UNIT
+# Written by cw-esp-mount-generator: the EFI partition on the booted drive ($disk).
+[Unit]
+Description=EFI partition of the booted drive
+Before=local-fs.target
+
+[Mount]
+What=/dev/$esp
+Where=/boot/efi
+Type=vfat
+UNIT
+mkdir -p "$early/local-fs.target.wants"
+ln -sf ../boot-efi.mount "$early/local-fs.target.wants/boot-efi.mount"
