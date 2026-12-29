@@ -22,6 +22,7 @@ The format is based on [Keep a changelog](https://keepachangelog.com/en/1.0.0/).
 - **[DevKit machine conf]** - For builds which target the AGX DevKit direct initrd-flash to write to 
 NVMe, rather than eMMC, and only provide one rootfs which is allowed to subsume available space.
 - **[linux-noble-nvidia-tegra]** - Probe drive synchronously so drives enumerate in a predictable order.
+- **[cw-esp-mount]** - Mount the EFI partition of the booted drive at `/boot/efi`. Before, with more than one boot drive, it was not always the booted drive's.
 
 ### Changed
 

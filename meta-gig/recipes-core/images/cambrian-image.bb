@@ -23,6 +23,7 @@ TOOLCHAIN_HOST_TASK:append = " nativesdk-clang-format nativesdk-clang-tidy"
 
 # Cambrian Works packages
 IMAGE_INSTALL:append = " cw-drive-setup"
+IMAGE_INSTALL:append = " cw-esp-mount"
 IMAGE_INSTALL:append = " cw-gpio-permissions"
 IMAGE_INSTALL:append = " cw-interactive-serial"
 IMAGE_INSTALL:append = " cw-self-test"
