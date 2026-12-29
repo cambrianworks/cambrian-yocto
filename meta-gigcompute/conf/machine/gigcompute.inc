@@ -36,8 +36,10 @@ VIRTUAL-RUNTIME_base-utils = "coreutils"
 # providing arguments to the kernel at startup. For very early
 # stage debugging (e.g., before device probe) add:
 # earlycon=uart8250,mmio32,0xc280000
+# No root= here: the initramfs finds the root on the drive that was booted
+# (meta-gig/recipes-core/initrdscripts/files/platform-preboot.sh).
 UBOOT_EXTLINUX = "1"
-UBOOT_EXTLINUX_KERNEL_ARGS = "root=/dev/mmcblk0p1 rw rootwait rootfstype=ext4 mminit_loglevel=4 console=ttyTCU0,115200 \
+UBOOT_EXTLINUX_KERNEL_ARGS = "rw rootwait rootfstype=ext4 mminit_loglevel=4 console=ttyTCU0,115200 \
 console=tty0 firmware_class.path=/etc/firmware fbcon=map:0 net.ifnames=0 nospectre_bhb audit=0"
 
 MACHINE_EXTRA_RRECOMMENDS:append = " kernel-modules"

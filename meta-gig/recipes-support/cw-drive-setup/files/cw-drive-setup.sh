@@ -31,7 +31,12 @@ readonly do_unmount_drive=y
 readonly do_wipe_drive=y
 readonly do_partition_drive=y
 readonly do_write_image=y
-readonly do_update_extlinux_conf=y
+# Not needed with the initramfs's platform-preboot.sh, which mounts the APP or
+# APP_b partition of the drive that was booted: extlinux.conf then names no
+# root. Leaving the file untouched is also what lets one image be used on any
+# drive and slot without changes, and keeps a signed extlinux.conf valid.
+# Set to "y" only for an image whose extlinux.conf still carries root=.
+readonly do_update_extlinux_conf=n
 
 ###############################################################################
 # Data
