@@ -1,14 +1,15 @@
 #!/bin/sh
 # systemd generator: mount the EFI partition of the drive the system booted from.
 #
-# Every OS drive has a partition labeled "esp". The BSP's boot-efi.mount asks for "the
-# partition labeled esp", which is whichever drive the system saw last: the eMMC's system
-# was seen running with the SSD's EFI partition mounted, and the other way round. Tools
-# that write there (slot status, firmware updates) then change the wrong drive.
+# Every boot drive has a partition named "esp". The stock esp.mount (meta-tegra) mounts
+# /dev/disk/by-partlabel/esp, a link that can point at only one of them, and not always
+# the booted drive's: the eMMC's system was seen running with an SSD's EFI partition
+# mounted, and the other way round. Tools that write there (slot status, firmware
+# updates) then change the wrong drive.
 #
 # This writes a boot-efi.mount that names the partition on the same drive as the root, and
-# takes precedence over the BSP's. If it cannot work that out it writes nothing and the
-# BSP's unit applies as before.
+# takes precedence over the stock unit. If it cannot work that out it writes nothing and
+# the stock mount rule applies as the fallback.
 early="${2:-}"
 [ -n "$early" ] || exit 0
 
